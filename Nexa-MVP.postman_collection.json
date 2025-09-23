@@ -1,0 +1,83 @@
+{
+  "info": {
+    "name": "Nexa MVP Backend",
+    "_postman_id": "a5e8f9b3-6d21-46c1-b1e1-99f6b40db1a5",
+    "description": "Collection to test DefiLlama + 1Click API integrated backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Rank Pools",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:4000/rank?amount=1000&chains=Arbitrum,Base,Solana&token=USDC",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["rank"],
+          "query": [
+            { "key": "amount", "value": "1000" },
+            { "key": "chains", "value": "Arbitrum,Base,Solana" },
+            { "key": "token", "value": "USDC" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Build Intent (with Quote)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user\": \"anonymous.testnet\",\n  \"amount\": \"100\",\n  \"fromToken\": \"NEAR\",\n  \"fromChain\": \"near\",\n  \"winner\": {\n    \"id\": \"llama:Arbitrum:aave-v3:USDC\",\n    \"platform\": \"aave-v3\",\n    \"chain\": \"Arbitrum\",\n    \"token\": \"USDC\",\n    \"tvlUsd\": 1000000,\n    \"apyBasePct\": 3.2,\n    \"apyRewardPct\": 0.5,\n    \"apyNetPct\": 3.7,\n    \"updatedAt\": 1690000000000,\n    \"net7d\": 0.7\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/intent",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["intent"]
+        }
+      }
+    },
+    {
+      "name": "Submit Intent",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"intents\": [\n    {\n      \"user\": \"anonymous.testnet\",\n      \"amount\": \"100\",\n      \"fromToken\": \"NEAR\",\n      \"fromChain\": \"near\",\n      \"toPool\": { \"chain\": \"Arbitrum\", \"platform\": \"aave-v3\", \"token\": \"USDC\" },\n      \"steps\": [\n        { \"type\": \"swap\", \"fromChain\": \"near\", \"tokenIn\": \"NEAR\", \"tokenOut\": \"USDC\" },\n        { \"type\": \"bridge\", \"fromChain\": \"near\", \"toChain\": \"Arbitrum\", \"tokenIn\": \"USDC\", \"tokenOut\": \"USDC\" },\n        { \"type\": \"deposit\", \"toChain\": \"Arbitrum\", \"tokenIn\": \"USDC\", \"tokenOut\": \"USDC\", \"protocol\": \"aave-v3\" }\n      ]\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:4000/submit",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "4000",
+          "path": ["submit"]
+        }
+      }
+    }
+  ]
+}
